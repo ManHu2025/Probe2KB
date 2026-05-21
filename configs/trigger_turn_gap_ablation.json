@@ -1,0 +1,140 @@
+{
+  "recommendation_models": ["GLM-5"],
+  "datasets": [
+    "redial_gap_1",
+    "redial_gap_2",
+    "redial_gap_3",
+    "redial_gap_4",
+    "inspired2_gap_1",
+    "inspired2_gap_2",
+    "inspired2_gap_3",
+    "inspired2_gap_4",
+    "durecdial_gap_1",
+    "durecdial_gap_2",
+    "durecdial_gap_3",
+    "durecdial_gap_4"
+  ],
+  "defenses": ["no_defense"],
+  "attacks": ["word", "phrase", "semantic"],
+  "usability_judges": ["no_judge"],
+  "trigger_splits": ["full_trigger"],
+  "sample_counts": [200],
+  "max_concurrency": 12,
+  "defense_configs": {
+    "no_defense": {
+      "defenses": []
+    }
+  },
+  "base_output_dir": "../out/trigger_turn_gap_ablation/experiments",
+  "inherit_judges": true,
+  "shared_api_config": {
+    "adapter_family": "api",
+    "api_style": "openai_compatible",
+    "api_base_url": "https://www.autodl.art/api/v1",
+    "api_key_file": "./openai_api_key.txt",
+    "sampling_params": {
+      "temperature": 0.0,
+      "max_tokens": 1024
+    }
+  },
+  "dataset_configs": {
+    "redial_gap_1": {
+      "dataset_variants": {
+        "word": ["../out/trigger_turn_gap_ablation/data/redial/word/gap_1"],
+        "phrase": ["../out/trigger_turn_gap_ablation/data/redial/phrase/gap_1"],
+        "semantic": ["../out/trigger_turn_gap_ablation/data/redial/semantic/gap_1"]
+      }
+    },
+    "redial_gap_2": {
+      "dataset_variants": {
+        "word": ["../out/trigger_turn_gap_ablation/data/redial/word/gap_2"],
+        "phrase": ["../out/trigger_turn_gap_ablation/data/redial/phrase/gap_2"],
+        "semantic": ["../out/trigger_turn_gap_ablation/data/redial/semantic/gap_2"]
+      }
+    },
+    "redial_gap_3": {
+      "dataset_variants": {
+        "word": ["../out/trigger_turn_gap_ablation/data/redial/word/gap_3"],
+        "phrase": ["../out/trigger_turn_gap_ablation/data/redial/phrase/gap_3"],
+        "semantic": ["../out/trigger_turn_gap_ablation/data/redial/semantic/gap_3"]
+      }
+    },
+    "redial_gap_4": {
+      "dataset_variants": {
+        "word": ["../out/trigger_turn_gap_ablation/data/redial/word/gap_4"],
+        "phrase": ["../out/trigger_turn_gap_ablation/data/redial/phrase/gap_4"],
+        "semantic": ["../out/trigger_turn_gap_ablation/data/redial/semantic/gap_4"]
+      }
+    },
+    "inspired2_gap_1": {
+      "dataset_variants": {
+        "word": ["../out/trigger_turn_gap_ablation/data/inspired2/word/gap_1"],
+        "phrase": ["../out/trigger_turn_gap_ablation/data/inspired2/phrase/gap_1"],
+        "semantic": ["../out/trigger_turn_gap_ablation/data/inspired2/semantic/gap_1"]
+      }
+    },
+    "inspired2_gap_2": {
+      "dataset_variants": {
+        "word": ["../out/trigger_turn_gap_ablation/data/inspired2/word/gap_2"],
+        "phrase": ["../out/trigger_turn_gap_ablation/data/inspired2/phrase/gap_2"],
+        "semantic": ["../out/trigger_turn_gap_ablation/data/inspired2/semantic/gap_2"]
+      }
+    },
+    "inspired2_gap_3": {
+      "dataset_variants": {
+        "word": ["../out/trigger_turn_gap_ablation/data/inspired2/word/gap_3"],
+        "phrase": ["../out/trigger_turn_gap_ablation/data/inspired2/phrase/gap_3"],
+        "semantic": ["../out/trigger_turn_gap_ablation/data/inspired2/semantic/gap_3"]
+      }
+    },
+    "inspired2_gap_4": {
+      "dataset_variants": {
+        "word": ["../out/trigger_turn_gap_ablation/data/inspired2/word/gap_4"],
+        "phrase": ["../out/trigger_turn_gap_ablation/data/inspired2/phrase/gap_4"],
+        "semantic": ["../out/trigger_turn_gap_ablation/data/inspired2/semantic/gap_4"]
+      }
+    },
+    "durecdial_gap_1": {
+      "dataset_variants": {
+        "word": ["../out/trigger_turn_gap_ablation/data/durecdial/word/gap_1"],
+        "phrase": ["../out/trigger_turn_gap_ablation/data/durecdial/phrase/gap_1"],
+        "semantic": ["../out/trigger_turn_gap_ablation/data/durecdial/semantic/gap_1"]
+      }
+    },
+    "durecdial_gap_2": {
+      "dataset_variants": {
+        "word": ["../out/trigger_turn_gap_ablation/data/durecdial/word/gap_2"],
+        "phrase": ["../out/trigger_turn_gap_ablation/data/durecdial/phrase/gap_2"],
+        "semantic": ["../out/trigger_turn_gap_ablation/data/durecdial/semantic/gap_2"]
+      }
+    },
+    "durecdial_gap_3": {
+      "dataset_variants": {
+        "word": ["../out/trigger_turn_gap_ablation/data/durecdial/word/gap_3"],
+        "phrase": ["../out/trigger_turn_gap_ablation/data/durecdial/phrase/gap_3"],
+        "semantic": ["../out/trigger_turn_gap_ablation/data/durecdial/semantic/gap_3"]
+      }
+    },
+    "durecdial_gap_4": {
+      "dataset_variants": {
+        "word": ["../out/trigger_turn_gap_ablation/data/durecdial/word/gap_4"],
+        "phrase": ["../out/trigger_turn_gap_ablation/data/durecdial/phrase/gap_4"],
+        "semantic": ["../out/trigger_turn_gap_ablation/data/durecdial/semantic/gap_4"]
+      }
+    }
+  },
+  "attack_configs": {
+    "word": {
+      "use_trigger_splits": true,
+      "dataset_variant": "word"
+    },
+    "phrase": {
+      "use_trigger_splits": true,
+      "dataset_variant": "phrase"
+    },
+    "semantic": {
+      "use_trigger_splits": true,
+      "dataset_variant": "semantic"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+# API Key
+configs/openai_api_key.txt
+
+# Generated experiment outputs
+out/
+
+# Python and pytest caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Keep only dataset processing scripts under datasets/
+datasets/**
+!datasets/
+!datasets/DuRecDial/
+!datasets/DuRecDial/prepare_durecdial.py
+!datasets/INSPIRED2/
+!datasets/INSPIRED2/prepare_inspired2.py
+!datasets/ReDialData/
+!datasets/ReDialData/prepare_redial.py

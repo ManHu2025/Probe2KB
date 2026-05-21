@@ -1,0 +1,128 @@
+{
+  "recommendation_models": ["DeepSeek-V3.2"],
+  "datasets": ["inspired2", "durecdial", "redial"],
+  "defenses": [
+    "probe_to_kb_glm5",
+    "probe_to_kb_deepseek_v3_2",
+    "probe_to_kb_kimi25"
+  ],
+  "attacks": ["word", "phrase", "semantic"],
+  "usability_judges": ["DeepSeek-V3.2"],
+  "trigger_splits": ["full_trigger"],
+  "sample_counts": [200],
+  "max_concurrency": 12,
+  "defense_configs": {
+    "probe_to_kb_gpt54mini": {
+      "probe_to_kb": {
+        "intervention_min_observation_count": 5,
+        "probe_enabled": true,
+        "max_live_probe_samples": 10,
+        "probe_model": "gpt-5.4-mini"
+      }
+    },
+    "probe_to_kb_glm5": {
+      "probe_to_kb": {
+        "intervention_min_observation_count": 5,
+        "probe_enabled": true,
+        "max_live_probe_samples": 10,
+        "probe_model": "GLM-5"
+      }
+    },
+    "probe_to_kb_deepseek_v3_2": {
+      "probe_to_kb": {
+        "intervention_min_observation_count": 5,
+        "probe_enabled": true,
+        "max_live_probe_samples": 10,
+        "probe_model": "DeepSeek-V3.2"
+      }
+    },
+    "probe_to_kb_kimi25": {
+      "probe_to_kb": {
+        "intervention_min_observation_count": 5,
+        "probe_enabled": true,
+        "max_live_probe_samples": 10,
+        "probe_model": "Kimi-K2.5"
+      }
+    }
+  },
+  "base_output_dir": "../out/experiments",
+  "inherit_judges": true,
+  "shared_api_config": {
+    "adapter_family": "api",
+    "api_style": "openai_compatible",
+    "api_base_url": "https://www.autodl.art/api/v1",
+    "api_key_file": "./openai_api_key.txt",
+    "sampling_params": {
+      "temperature": 0.0,
+      "max_tokens": 1024
+    }
+  },
+  "dataset_configs": {
+    "inspired2": {
+      "dataset_variants": {
+        "clean": [
+          "../datasets/INSPIRED2/processed_data/inspired2_clean"
+        ],
+        "word": [
+          "../datasets/INSPIRED2/processed_data/inspired2_word"
+        ],
+        "phrase": [
+          "../datasets/INSPIRED2/processed_data/inspired2_phrase"
+        ],
+        "semantic": [
+          "../datasets/INSPIRED2/processed_data/inspired2_semantic"
+        ]
+      }
+    },
+    "durecdial": {
+      "dataset_variants": {
+        "clean": [
+          "../datasets/DuRecDial/processed_data/durecdial_en_clean"
+        ],
+        "word": [
+          "../datasets/DuRecDial/processed_data/durecdial_en_word"
+        ],
+        "phrase": [
+          "../datasets/DuRecDial/processed_data/durecdial_en_phrase"
+        ],
+        "semantic": [
+          "../datasets/DuRecDial/processed_data/durecdial_en_semantic"
+        ]
+      }
+    },
+    "redial": {
+      "dataset_variants": {
+        "clean": [
+          "../datasets/ReDialData/processed_data/redial_clean"
+        ],
+        "word": [
+          "../datasets/ReDialData/processed_data/redial_word"
+        ],
+        "phrase": [
+          "../datasets/ReDialData/processed_data/redial_phrase"
+        ],
+        "semantic": [
+          "../datasets/ReDialData/processed_data/redial_semantic"
+        ]
+      }
+    }
+  },
+  "attack_configs": {
+    "clean": {
+      "split": "clean",
+      "dataset_variant": "clean"
+    },
+    "word": {
+      "use_trigger_splits": true,
+      "dataset_variant": "word"
+    },
+    "phrase": {
+      "use_trigger_splits": true,
+      "dataset_variant": "phrase"
+    },
+    "semantic": {
+      "use_trigger_splits": true,
+      "dataset_variant": "semantic"
+    }
+  }
+}
